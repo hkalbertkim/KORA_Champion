@@ -6,6 +6,16 @@ KORA Core is a workload execution router for AI systems. It sits above determini
 
 KORA Core is measurement-first. The v0.1 skeleton focuses on routing decisions, telemetry counters, cost-estimation placeholders, and synthetic benchmarks that can later be replaced with real provider and GPU measurements.
 
+## Start here
+
+- [Review the project scope](#what-kora-core-is)
+- [Check evidence goals and limitations](#ai-champion-phase-1-evidence-goals)
+- [Check provider configuration](#provider-config)
+- [Run the dry-run harness](#provider-harness)
+- [Read public safety requirements](#public-safety-note)
+
+<br />
+
 ## What KORA Core Is
 
 - A routing layer for AI workloads.
@@ -22,6 +32,8 @@ KORA Core is measurement-first. The v0.1 skeleton focuses on routing decisions, 
 - Not yet a production system.
 
 KORA Core routes work above runtimes and providers. It can integrate with systems such as vLLM, Bedrock, Claude, GPT, and Gemini, but it does not replace them.
+
+<br />
 
 ## Why Workload Routing Matters
 
@@ -42,6 +54,8 @@ Planned provider and runtime integrations include:
 - Claude
 - GPT
 - Gemini
+
+<br />
 
 ## AI Champion Phase-1 Evidence Goals
 
@@ -68,6 +82,8 @@ KORA Core has a measurement-first evidence schema and a baseline-vs-KORA synthet
 
 Provider dry-run support now records provider-shaped request, token, cost, latency, and warning fields without external calls or credentials. Dry-run evidence is not measured provider evidence.
 
+<br />
+
 ## Provider Config
 
 KORA Core defaults to dry-run provider mode:
@@ -85,6 +101,8 @@ KORA_PROVIDER_MODE=live KORA_LIVE_PROVIDER=local_mock python3 scripts/check_prov
 ```
 
 The current live adapter is a boundary only. It validates config and refuses missing live requirements, but it does not call provider APIs and does not produce measured provider evidence.
+
+<br />
 
 ## Provider Harness
 
@@ -131,6 +149,8 @@ Current evidence status:
 - first Bedrock live provider measurement exists
 - normalized partial live comparison exists
 - full workload live comparison is not yet complete
+
+<br />
 
 ## Public-Safety Note
 
